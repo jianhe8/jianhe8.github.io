@@ -770,7 +770,8 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--line2);font-size:12.5px;
   transition:background .13s}
 .drow:last-child{border-bottom:0}
-.drow:hover{background:#fdfbf6}
+.drow{cursor:pointer}
+.drow:hover{background:var(--goldbg)}
 .dd{color:var(--ink3);font-variant-numeric:tabular-nums}
 .de{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .dn{color:var(--ink3);font-size:11.5px;text-align:right}
@@ -796,6 +797,8 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   font-size:12.5px}
 .rv:last-child{border-bottom:0}
 .rv .rn{flex:none;width:74px;font-weight:600;color:var(--ink)}
+#rivals .rv[data-opp]{cursor:pointer;transition:background .13s}
+#rivals .rv[data-opp]:hover{background:var(--goldbg)}
 .rv .rmid{flex:1 1 auto;min-width:0}
 .rv .rt2{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
 .rv .rsub{font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.01em}
@@ -2573,7 +2576,7 @@ const rivals = Object.entries(OPP).filter(([n,v])=> v.w+v.l >= 20)
   .sort((a,b)=> (b[1].w+b[1].l) - (a[1].w+a[1].l));
 $('rivals').innerHTML = rivals.map(([n,v])=>{
   const tot = v.w+v.l, p = tot ? v.w/tot*100 : 0;
-  return `<div class="rv">
+  return `<div class="rv" data-opp="${esc(n)}" title="看与 ${esc(n)} 的全部交手">
     <span class="rn">${esc(n)}</span>
     <span class="rmid">
       <div class="rt2">${v.w} 胜 ${v.l} 负 · <b>${p.toFixed(1)}%</b>
@@ -2581,6 +2584,8 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
       <div class="rsub">执黑 ${v.bw}-${v.bl} · 执白 ${v.ww}-${v.wl} · 番棋 ${v.fw}-${v.fl} · 最近 ${fmt(v.last)}</div>
     </span></div>`;
 }).join('') || '<div class="tiny">没有 ≥20 局的对手</div>';
+document.querySelectorAll('#rivals .rv[data-opp]').forEach(d =>
+  d.onclick = () => openH2H(d.dataset.opp));
 
 /* ---------- 番棋决胜局执色（娱乐统计） ----------
    把 label 里的「第N局/第N盘」「（N）」剥掉当作阶段键，
@@ -2610,7 +2615,7 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
     /* 阶段名被剥空时（「挑战赛3番棋」这种），还得看原始 label，否则整组会被误删 */
     if (!KW.test(st) && !KW.test(gs.map(g => g.label).join(' ')) && !KW.test(t.name)) continue;
     gs.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
-    rows.push({ t, st, n: gs.length, g: gs[gs.length - 1] });
+    rows.push({ t, st, n: gs.length, g: gs[gs.length - 1], gs });   // gs 留着给点击用
   }
   rows.sort((a, b) => a.g.date < b.g.date ? 1 : a.g.date > b.g.date ? -1 : 0);
   const el = $('decider');
@@ -2618,7 +2623,7 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
   const counts = [...new Set(rows.map(r => r.n))].sort((a, b) => a - b);
   let pick = 0;                                   // 0 = 全部，其余按「共 N 局」筛
 
-  const rowHTML = r => `<div class="drow">
+  const rowHTML = (r, i) => `<div class="drow" data-i="${i}" title="看这 ${r.n} 局的每一盘">
       <span class="dd">${fmt(r.g.date)}</span>
       <span class="de" title="${esc(r.t.name)} · ${esc(r.st)}">${esc(r.t.name)}${(()=>{const st=sgStage(r.t.name,r.st);return st?' · '+esc(st):''})()}</span>
       <span class="dn">${r.n} 局</span>
@@ -2642,7 +2647,7 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
       `<span class="dbox"><b>${list.length}</b>次番棋</span>` +
       `<span class="dbox"><b>${B.length}</b>次决胜执黑<span class="tiny">· ${line(B.length, bV, bw)}</span></span>` +
       `<span class="dbox"><b>${W.length}</b>次决胜执白<span class="tiny">· ${line(W.length, wV, ww)}</span></span>`;
-    el.querySelector('.dlist').innerHTML = list.map(rowHTML).join('')
+    el.querySelector('.dlist').innerHTML = list.map((r, i) => rowHTML(r, rows.indexOf(r))).join('')
       || '<div class="tiny" style="padding:8px 0">没有符合条件的番棋。</div>';
     el.querySelectorAll('.dfilter .fbtn').forEach(b =>
       b.classList.toggle('on', Number(b.dataset.n) === pick));
@@ -2657,6 +2662,18 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
     <div class="dlist"></div>`;
   el.querySelectorAll('.dfilter .fbtn').forEach(b =>
     b.onclick = () => { pick = Number(b.dataset.n); paint(); });
+  el.addEventListener('click', e => {
+    const d = e.target.closest && e.target.closest('.drow');
+    if (!d) return;
+    const r = rows[Number(d.dataset.i)];
+    if (!r) return;
+    const st = sgStage(r.t.name, r.st) || r.st;
+    const list = r.gs.map(g => ({ t: r.t, g }));
+    const w = list.filter(x => x.g.win === true).length;
+    const v = list.filter(x => x.g.void).length;
+    openList(r.t.name + (st ? ' · ' + st : ''),
+      `${w} 胜 ${list.length - w - v} 负${v ? ' ' + v + ' 无胜负' : ''} · 共 ${list.length} 局`, list);
+  });
   paint();
 })();
 
