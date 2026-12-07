@@ -793,19 +793,28 @@ def cmd_list_countdown(a):
 
 
 def cmd_add_countdown(a):
+    """--tbd 表示日期未定（如「下届棋圣战」），date 可省略，页面显示「待定」。"""
     doc = Doc(a.html)
-    d = parse_date(a.date)
+    tbd = getattr(a, "tbd", False) or not (a.date or "").strip()
+    iso = "" if tbd else parse_date(a.date).isoformat()
     cds = doc.D.setdefault("countdowns", [])
     for c in cds:
         if c.get("name") == a.name:
-            c["date"] = d.isoformat()
+            c["date"] = iso
+            if tbd:
+                c["tbd"] = True
+            else:
+                c.pop("tbd", None)
             c["note"] = a.note or c.get("note", "")
-            ok("已更新倒计时：%s -> %s" % (a.name, d.isoformat()))
+            ok("已更新倒计时：%s -> %s" % (a.name, iso or "时间待定"))
             doc.save(dry=a.dry_run, backup=False, note="add-countdown")
             return
-    cds.append({"name": a.name, "date": d.isoformat(), "note": a.note or ""})
-    cds.sort(key=lambda c: c["date"])
-    ok("已新增倒计时：%s  %s" % (a.name, d.isoformat()))
+    item = {"name": a.name, "date": iso, "note": a.note or ""}
+    if tbd:
+        item["tbd"] = True
+    cds.append(item)
+    cds.sort(key=lambda c: c.get("date") or "9999-99-99")
+    ok("已新增倒计时：%s  %s" % (a.name, iso or "时间待定"))
     doc.save(dry=a.dry_run, backup=False, note="add-countdown")
 
 
@@ -1476,7 +1485,8 @@ def build_parser():
 
     sp = sub.add_parser("add-countdown", help="新增/更新倒计时")
     sp.add_argument("name")
-    sp.add_argument("date")
+    sp.add_argument("date", nargs="?", default="", help="留空或加 --tbd 表示日期未定")
+    sp.add_argument("--tbd", action="store_true", help="日期未定，页面显示「待定」")
     sp.add_argument("--note", default="")
     add_common(sp)
     sp.set_defaults(func=cmd_add_countdown)
