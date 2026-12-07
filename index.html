@@ -1741,7 +1741,7 @@ function selfChips(g){
 /* 赛事杯名 + 通用词表：label 里「第2届Mlily梦百合世界公开赛64强赛」这种
    先定位杯名，再把后面的「杯 / 世界 / 公开赛 / 第N届」通通剥掉，只剩阶段。 */
 const CUP_RE = /(梦百合|三星车险|三星|百灵|新奥|春兰|应氏|农心|围甲|名人|天元|棋圣|王中王|阿含|桐山|龙星|倡棋|国手|西南王|烂柯|衢州|南洋|北海|棋仙战|最高棋士|丰田|富士通|东洋证券|真露|BC卡|中环|亚洲杯|CCTV|贺岁杯|智英会|金龙城|利民|新秀|段位|个人赛|理光|招商银行|交流赛|棋王|十强|霸王|新人王|LG)/;
-const NOISE_RE = /^(杯|赛|战|围棋|青少年|世界围棋公开赛|世界围棋锦标赛|世界公开赛|世界大师赛|大师赛|公开赛|锦标赛|世界大师赛|世界公开赛|世界围棋|围棋大师赛|世界职业|围棋公开赛|新秀赛|对抗赛|冠军赛|争霸赛|挑战赛|联赛|循环圈|本赛|预选赛|预选|综合预选|选拔赛|选拔|正赛|资格赛|首|Mlily|mlily|第\s*\d+\s*届|\d{4}\s*年?|\s|[·、,，:：\-—])+/;
+const NOISE_RE = /^(杯|赛|战|围棋|青少年|世界围棋公开赛|世界围棋锦标赛|世界公开赛|世界大师赛|大师赛|公开赛|锦标赛|世界大师赛|世界公开赛|世界围棋|围棋大师赛|世界职业|围棋公开赛|新秀赛|联赛|循环圈|本赛|预选赛|预选|综合预选|选拔赛|选拔|正赛|资格赛|首|Mlily|mlily|第\s*\d+\s*届|\d{4}\s*年?|\s|[·、,，:：\-—])+/;
 function sgStage(name, label){
   const a = String(name || ''), b = String(label || '').trim();
   if (!b) return '';
@@ -2607,7 +2607,8 @@ $('rivals').innerHTML = rivals.map(([n,v])=>{
   const rows = [];
   for (const { t, st, gs } of map.values()){
     if (gs.length < 2) continue;
-    if (!KW.test(st) && !KW.test(t.name)) continue;
+    /* 阶段名被剥空时（「挑战赛3番棋」这种），还得看原始 label，否则整组会被误删 */
+    if (!KW.test(st) && !KW.test(gs.map(g => g.label).join(' ')) && !KW.test(t.name)) continue;
     gs.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
     rows.push({ t, st, n: gs.length, g: gs[gs.length - 1] });
   }
