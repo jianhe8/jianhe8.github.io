@@ -919,8 +919,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
     <span id="ftiers"></span>
   </div>
   <div class="tiny" style="margin:-4px 0 12px">
-    围甲为循环赛 + 季后赛制，卡片上的「冠军 / 亚军 / 季军 / 第 N 名」指<b>柯洁所在队伍</b>的联赛名次，个人战绩另按「X 胜 Y 负」列出。<br>
-    对局明细「讲解」列按来源配色：<span class="lg ming">明玥谈棋</span><span class="lg own">柯洁本人</span><span class="lg sub">精修字幕</span><span class="lg qf">潜伏激斗传</span>，全部自战解说见「棋谱 · 讲解」页。「棋谱」列的「谱」＝ 站内逐手复盘同一局（谱取自星阵围棋公共棋谱库），面板里可「下载 SGF」存到本地。
+    围甲卡片上的名次是<b>柯洁所在队</b>的联赛名次，个人战绩另列。讲解配色：<span class="lg ming">明玥谈棋</span><span class="lg own">柯洁本人</span><span class="lg sub">精修字幕</span><span class="lg qf">潜伏激斗传</span>（全部在「棋谱 · 讲解」页）。「谱」是站内复盘，可下载 SGF。
   </div>
   <div id="timeline"></div>
   <button class="more" id="moreBtn" style="display:none">显示更多赛事</button>
@@ -946,7 +945,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   </div>
   <div class="card" style="margin-top:14px">
     <h3>模型口径</h3>
-    <div class="note">每条积分是<b>独立账户</b>：满宽限天数（世界冠军 420 日 / 奖励积分 250 日 / 其余 300 日）后每日 −1，减到 0 为止；参赛扣分不是「负积分」，而是<b>先进先出消耗</b>已有账户，因此任何一天余额都不会为负。种子名额「先有分才给你」，余额不足门槛时只能走预选 / 选拔 / 外卡，而这三条路都不扣分。</div>
+    <div class="note">每条积分独立计时：宽限期（世界冠军 420 日 / 奖励 250 日 / 其余 300 日）过后每日 −1，减到 0 为止。参赛扣分不是记负分，而是<b>先进先出</b>扣掉已有积分，所以余额不会为负。种子名额要先有分，不够就走预选、选拔或外卡，这三条不扣分。</div>
   </div>
   <div class="kpi" id="curvekpi"></div>
 </section>
@@ -978,7 +977,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   <div class="vsum" id="vsum"></div>
   <div class="rule">
     <h3>校验方法</h3>
-    <div class="note">对 <span id="vTours">—</span> 项赛事逐条比对，全部按本页「规则与校准」所列的 2012 版条例取值，不采信任何「看起来差不多」的数字。每条赛事检查：日期区间、胜负统计、名次判定（按最后一局重算）、赋分明目与分值、衰减类别、名目与赛事是否匹配、该给的分有没有漏给、参赛扣分是否符合本赛规模、对局字段完整性、重复对局。</div>
+    <div class="note">对 <span id="vTours">—</span> 项赛事逐条核对：日期、胜负、名次、赋分、衰减、扣分、字段完整性，一律按 2012 版条例取值。</div>
     <h4>另外对积分引擎做了 8 项自检</h4>
     <div id="vengine"></div>
   </div>
@@ -996,8 +995,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   <div class="rule">
     <h3>与外部计算的差异（B 站 BV1VxuA6xErb）</h3>
     <div class="note">
-      UP 主「木杳勿昜」用同一份 2012 版条例，从 2023 年初起按时间线累加柯洁的积分盈余，结论是「LG 杯积分没有发放」——这一点与本档案一致（本档案对第 29 届 LG 杯记 <b>0 分</b>）。
-      两边在 <b>2023 年的三个时间点完全吻合</b>（30 / 60 / 150），说明赋分口径一致——包括「番棋本赛冠军（挑战者）30 分」这一条，本模型原先漏记，已补上。此后的差异来自两处：<b>①视频没有计算每日 −1 的衰减</b>（本模型 2023 年 3 月起陆续进入衰减期，2024 年起差 23 分）；<b>②扣分判断</b>（视频对 2024-12 再扣 90，本模型在 2024-10-15 南洋杯已扣过）。<b>2024-04 的应氏杯 60 分</b>两边都扣。
+      UP 主「木杳勿昜」用同一份条例累加积分，也认为 LG 杯没发分，与本档案一致（第 29 届 LG 杯记 <b>0 分</b>）。2023 年三个时间点（30 / 60 / 150）两边吻合，赋分口径相同；之后拉开，一是对方没算每日 −1 的衰减，二是扣分判断不同（2024-12 再扣 90，本模型 2024-10 南洋杯已扣）。
     </div>
     <table class="calib" id="cmpTab">
       <tr><th>时间点</th><th class="r">视频</th><th class="r">本模型</th><th>说明</th></tr>
@@ -1022,7 +1020,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   <div class="rule" style="margin-bottom:14px">
     <h3>柯洁自战解说 · 其他来源</h3>
     <div class="note">
-      除明玥谈棋的二创讲解外，另有三个来源的自战解说。颜色区分来源：
+      除明玥的二创讲解，另有三个来源的自战解说，颜色区分：
       <span class="lg own">柯洁本人发布</span>
       <span class="lg sub">UP 主精修字幕</span>
       <span class="lg qf">潜伏激斗传（围棋 TV）</span>
@@ -1035,7 +1033,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
   <div class="rule">
     <h3>明玥谈棋 · 柯洁对局讲解</h3>
     <div class="note">
-      B 站 UP 主「明玥谈棋」（<a href="https://space.bilibili.com/473325357" target="_blank" rel="noopener">space.bilibili.com/473325357</a>）标题含「柯洁」的全部投稿，共 <b id="bTotal">0</b> 个，按赛事归组；标题保留原样，同一场讲过多次的全部列出。只收柯洁本人下的棋，讲别人的对局不收。
+      B 站 UP 主「明玥谈棋」（<a href="https://space.bilibili.com/473325357" target="_blank" rel="noopener">space.bilibili.com/473325357</a>）标题含「柯洁」的投稿共 <b id="bTotal">0</b> 个，按赛事归组，标题照原样。只收他本人下的棋。
     </div>
     <div class="toolbar" style="margin:12px 0">
       <input type="text" id="bs" placeholder="搜索标题 / 对手…">
@@ -1077,7 +1075,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
 <section class="panel" id="p-rule">
   <div class="rule">
     <h3>马氏积分 · 男子国际比赛参赛条例</h3>
-    <div class="note">马晓春任国家围棋队教练组组长时制定（2006 年 8 月底丰田杯起取代「轮换制」），现行文本为 <b>2012 版</b>并历次修订。中国围棋协会从未公开发布修订后的完整细则，以下内容来自公开披露的条例文本与实战积分榜（@晚春 微博、《围棋爱柯洁》公众号截图）。</div>
+    <div class="note">马晓春 2006 年 8 月起推行，现行文本为 <b>2012 版</b>并历次修订。协会从未公开完整细则，以下据公开披露的条例与实战积分榜整理（@晚春 微博）。</div>
 
     <h4>一、时效性</h4>
     <ul>
@@ -1163,16 +1161,15 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
 
   <div class="rule">
     <h3>条例原文截图</h3>
-    <div class="tiny">来源：《围棋爱柯洁》公众号 / @晚春 微博，经新浪体育 2026-08-11 文章转载</div>
+    <div class="tiny">来源：@晚春 微博，经新浪体育 2026-08-11 文章转载</div>
     <div class="shots" id="shots"></div>
   </div>
 </section>
 
 </main>
 <footer class="wrap">
-  <b>数据来源</b>：弘通围棋对局库（抓取 1150 条，剔除 23 条重复 / 残缺记录，得 1127 局；后续补录至 <span id="srcGames">—</span> 局，覆盖 <span id="srcSpan">—</span>）、新浪体育 / 体坛周报（马晓春积分制历年报道）、@晚春 微博与《围棋爱柯洁》披露的 2012 版条例及 2026 年实战积分榜、B 站「明玥谈棋」。<br>
-  <b>链接</b>：明玥谈棋视频取其在 B 站投稿中与柯洁相关的 <span id="srcVids">—</span> 个（已剔除仅提及柯洁、实为他人对局的 12 个），赛事与轮次按封面顶部条、抽帧终局手数逐条核对；野狐等线上对局并入一组。<br>
-  <b>声明</b>：马氏积分为重建模型。官方从未公布修订后的完整细则，赋分与扣分口径按公开条例与实例推定，仅供研究参考。
+  对局数据来自弘通围棋对局库，<span id="srcGames">—</span> 局，<span id="srcSpan">—</span>；积分依据新浪体育、体坛周报与 @晚春 微博；讲解视频取自 B 站「明玥谈棋」，<span id="srcVids">—</span> 个。<br>
+  马氏积分为重建模型，官方未公布修订细则，仅供参考。
 </footer>
 
 <div id="lightbox"><img id="lbimg" alt=""></div>
@@ -1729,7 +1726,7 @@ function cardHTML(t, subset){
     </div>
     <div class="pts">${ptsHTML(t)}</div>
     ${t.note?`<div class="note">${esc(t.note)}</div>`:''}
-    ${/王中王/.test(t.name)?`<div class="note nq">王中王争霸赛由各赛事冠军参赛，属<b>邀请赛制</b>，<b>不计入马氏积分</b>——夺冠不赋分。本表仍按「国内头衔战」归类，只计入冠军数，与按级别的胜负统计。</div>`:''}
+    ${/王中王/.test(t.name)?`<div class="note nq">王中王由各赛事冠军参赛，属<b>邀请赛制</b>，<b>不计马氏积分</b>——夺冠不赋分，只算进冠军数与胜负统计。</div>`:''}
     <div class="meta" style="margin-top:10px">
       <span>赛前 <b class="mono">${balance(t.start)}</b></span>
       <span>赛后 <b class="mono">${balance(t.end)}</b></span>
