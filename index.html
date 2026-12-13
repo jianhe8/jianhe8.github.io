@@ -1414,8 +1414,16 @@ const NOISE_RE = /^(杯|赛|战|围棋|青少年|世界围棋公开赛|世界围
 /* 贴目按赛事规则给，不读棋谱里的 KM —— 弘通/星阵导出的 KM 是填的默认值，
    同一届赛事内部都自相矛盾（2012 围甲 16 局写 7.5、1 局写 6.5），不可信。
    规则：应氏杯 8 点；韩国/日本主办 6.5；中国主办 7.5；中日/中韩对抗类规则随主办地变，不显示。 */
-const KOMI_UNSURE = /中日|中韩|对抗赛|交流赛|智英会|华山智巅/;
-const KOMI_65 = /LG|三星|农心|棋仙|最高棋士|国手山脉|KBS|富士通|丰田|亚洲电视/;
+/* 贴目查不到的赛事：现在基本没有了，留个永不匹配的兜底，
+   以后真遇到临时改规则、报道又没写的，把关键词加进这里 */
+const KOMI_UNSURE = /(?!)/;
+/* 日韩规则（黑贴 6.5 目）：除日韩主办的世界大赛外，还有几项对抗赛——
+   中日阿含桐山杯冠军对抗赛（日本棋院办，日本规则 6.5，百科明确）、
+   中日韩三国龙星战（日本将棋围棋频道主办，日本规则 6.5，百科明确）、
+   福荫杯/感恩杯（日本主办，日本规则 6.5）、中日龙星战（日本主办）、
+   宝佳适杯中韩新锐天元赛、海比奇杯中韩特别对局（韩国主办）。
+   后四项按主办方推定，没有逐届核对规程。 */
+const KOMI_65 = /LG|三星|农心|棋仙|最高棋士|国手山脉|KBS|富士通|丰田|亚洲电视|阿含.*对抗|三国龙星|中日龙星|福荫杯|感恩杯|宝佳适|海比奇/;
 function komiOf(name){
   if (KOMI_UNSURE.test(name)) return '';
   if (/应氏/.test(name)) return '8 点';
@@ -2675,7 +2683,40 @@ $('colorstat').innerHTML = (()=>{
       <div class="bar"><i style="width:${p.toFixed(1)}%"></i></div></span>
       <span class="rt">${p.toFixed(1)}%</span></div>`).join('');
   const d = (+pw.toFixed(1)) - (+pb.toFixed(1));
-  return rows + `<div class="tiny" style="margin-top:10px">执白比执黑高 <b>${Math.abs(d).toFixed(1)}</b> 个百分点</div>`;
+
+  /* 按规则拆：贴目 7.5 目算中国规则、6.5 目算日韩、8 点算应氏，
+     贴目不明的对抗赛归「其他」。规则是从赛事主办方推的，不是逐局查证。 */
+  const ruleOf = name => KOMI_UNSURE.test(name) ? '其他'
+    : /应氏/.test(name) ? '应氏'
+    : KOMI_65.test(name) ? '日韩' : '中国';
+  const LABEL = { '中国': '中国规则', '日韩': '日韩规则', '应氏': '应氏规则', '其他': '贴目不明' };
+  const rk = {};
+  for (const t of TOURS){
+    const r = ruleOf(t.name);
+    for (const g of t.games){
+      if (g.void || g.win === null) continue;
+      const o = rk[r] = rk[r] || { B: [0, 0], W: [0, 0] };
+      o[g.color][g.win ? 0 : 1]++;
+    }
+  }
+  const cell = v => {
+    const n = v[0] + v[1];
+    if (!n) return '<span class="dash">—</span>';
+    return `${v[0]}-${v[1]} <span class="tiny">${(v[0] / n * 100).toFixed(0)}%</span>`;
+  };
+  const tbl = '<table style="margin-top:14px"><thead><tr>'
+    + '<th>规则</th><th class="r">执黑</th><th class="r">执白</th><th class="r">合计</th>'
+    + '</tr></thead><tbody>'
+    + ['中国', '日韩', '应氏', '其他'].filter(k => rk[k]).map(k => {
+      const v = rk[k], tot = v.B[0] + v.B[1] + v.W[0] + v.W[1];
+      return `<tr><td>${LABEL[k]}</td><td class="r">${cell(v.B)}</td>`
+        + `<td class="r">${cell(v.W)}</td><td class="r">${tot}</td></tr>`;
+    }).join('')
+    + '</tbody></table>';
+
+  return rows
+    + `<div class="tiny" style="margin-top:10px">执白比执黑高 <b>${Math.abs(d).toFixed(1)}</b> 个百分点</div>`
+    + tbl;
 })();
 
 /* ---------- 宿敌 ---------- */
