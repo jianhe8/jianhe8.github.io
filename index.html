@@ -842,7 +842,12 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
 .rv .rsub{font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.01em}
 
 /* 对手志：交手最多改成两列网格，避免单列 94 行把左栏拉爆 */
-.two.opp-two{grid-template-columns:1.3fr 1fr}
+/* 两列各自按内容高度收，别让右栏把「交手最多」撑出一大片空白 */
+.two.opp-two{grid-template-columns:1.3fr 1fr;align-items:start}
+.opp-left,.opp-right{display:grid;gap:14px;align-content:start;min-width:0}
+.two-mid{grid-template-columns:1.25fr 1fr;align-items:start}
+.two-mid>.card{min-width:0}
+.mid-right{display:grid;gap:14px;align-content:start;min-width:0}
 .otool{display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin:-2px 0 8px;flex-wrap:wrap}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
@@ -1160,6 +1165,7 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
 <section class="panel" id="p-opp">
   <div class="kpi" id="oppkpi"></div>
   <div class="two opp-two">
+    <div class="opp-left">
     <div class="card"><h3>交手最多</h3>
       <div class="otool"><span class="tiny" id="oppCount"></span>
         <span class="oseg" id="oppSeg">
@@ -1169,25 +1175,30 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
         </span></div>
       <div class="ogrid" id="opplist"></div>
     </div>
-    <div class="card"><h3>按赛事级别</h3><div id="tierstat"></div>
-      <h3 style="margin:22px 0 0">执色对比</h3><div id="colorstat"></div></div>
+    <div class="card"><h3>执色对比</h3><div id="colorstat"></div></div>
+    </div>
+    <div class="opp-right">
+    <div class="card"><h3>按赛事级别</h3><div id="tierstat"></div></div>
+    <div class="card"><h3>世界大赛 · 各轮次胜率</h3>
+      <div class="tiny" style="margin-bottom:8px">只算「世界大赛」级别的对局，按 label 里的轮次归类。</div>
+      <div id="roundStat"></div></div>
+    </div>
   </div>
   <div class="card" style="margin-top:14px"><h3>宿敌 · 交手最多的对手</h3>
     <div class="tiny" style="margin-bottom:6px">按总对局数排序，只列 ≥20 局者；「番棋」指三番 / 五番等决赛或挑战赛</div>
     <div id="rivals" class="rgrid"></div></div>
-  <div class="card" style="margin-top:14px"><h3>番棋决胜局 · 执黑还是执白</h3>
-    <div class="tiny" style="margin-bottom:10px">只统计打满两局以上的番棋（决赛 / 挑战赛 / 三番五番半决赛），取最后一局的执色。纯粹图一乐。</div>
-    <div id="decider"></div></div>
-  <div class="card" style="margin-top:14px"><h3>抗韩 · 抗日</h3>
-    <div class="tiny" style="margin-bottom:10px">按对手国籍分年统计。只计明确是韩国 / 日本棋手的对局，其余（含中国棋手、AI、欧美）不在这张表里。</div>
-    <div id="vsKrJp"></div></div>
-  <div class="two" style="margin-top:14px">
-    <div class="card"><h3>世界大赛 · 各轮次胜率</h3>
-      <div class="tiny" style="margin-bottom:8px">只算「世界大赛」级别的对局，按 label 里的轮次归类。</div>
-      <div id="roundStat"></div></div>
+  <div class="two two-mid">
+    <div class="card"><h3>番棋决胜局 · 执黑还是执白</h3>
+      <div class="tiny" style="margin-bottom:10px">只统计打满两局以上的番棋（决赛 / 挑战赛 / 三番五番半决赛），取最后一局的执色。纯粹图一乐。</div>
+      <div id="decider"></div></div>
+    <div class="mid-right">
+    <div class="card"><h3>抗韩 · 抗日</h3>
+      <div class="tiny" style="margin-bottom:10px">按对手国籍分年统计。只计明确是韩国 / 日本棋手的对局，其余（含中国棋手、AI、欧美）不在这张表里。</div>
+      <div id="vsKrJp"></div></div>
     <div class="card"><h3>连胜 · 连败</h3>
       <div class="tiny" style="margin-bottom:8px">跨赛事按日期排，不含无胜负。</div>
       <div id="streakStat"></div></div>
+    </div>
   </div>
   <div class="card" style="margin-top:14px"><h3>逐年战绩</h3><div id="yearstat"></div></div>
 </section>
