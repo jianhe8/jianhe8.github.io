@@ -78,6 +78,16 @@ KNOWN_TIERS = [
 
 DATA_RE = re.compile(r"^const D = (\{.*\});[ \t]*$", re.M)
 
+# JS 的 Number 只能精确到 2^53-1，星阵编号（19 位）超过这个范围，
+# 写成数字的话浏览器 JSON 解析会丢精度（...1808 变成 ...2000），点「谱」查不到
+JS_MAX_SAFE_INT = 2 ** 53 - 1
+
+
+def gl_val(gid):
+    """gl 里存的棋谱 id：小的用数字（历史数据一致），超过 JS 安全整数就存字符串。"""
+    n = int(gid)
+    return str(n) if n > JS_MAX_SAFE_INT else n
+
 
 def setup_stdout():
     try:
@@ -416,7 +426,7 @@ def cmd_add_game(a):
     t.setdefault("games", []).append(g)
     t["games"].sort(key=lambda x: x["date"])
     if a.id:
-        doc.D.setdefault("gl", {})["%s|%s" % (d.isoformat(), a.opp)] = int(a.id)
+        doc.D.setdefault("gl", {})["%s|%s" % (d.isoformat(), a.opp)] = gl_val(a.id)
     before = (t.get("start"), t.get("end"))
     recompute_tour(t)
 
@@ -896,7 +906,7 @@ def cmd_add_sgf(a):
     db[gid] = sgf
     size = _sgf_put(doc, m, db)
 
-    doc.D.setdefault("gl", {})[key] = int(gid)
+    doc.D.setdefault("gl", {})[key] = gl_val(gid)
 
     ok("%s 对 %s：已挂棋谱 id=%s（%d 手，%d 字符）" % (g["date"], g["opp"], gid, nmv, len(sgf)))
     print("  棋谱库 %d 局，压缩后 base64 %.0f KB" % (len(db), size / 1024))
@@ -1134,6 +1144,8 @@ def cmd_selfcheck(a):
     for k in gl:
         if k not in keys:
             errs.append("gl 指向不存在的对局：%s" % k)
+        elif isinstance(gl[k], int) and gl[k] > JS_MAX_SAFE_INT:
+            errs.append("gl[%s] 的 id %s 超过 JS 安全整数，前端会丢精度，请存成字符串" % (k, gl[k]))
         elif str(gl[k]) not in db:
             errs.append("gl[%s] 的 id %s 不在棋谱库里" % (k, gl[k]))
 
