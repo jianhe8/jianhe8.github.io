@@ -775,6 +775,86 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
 #yearstat tbody tr[data-y]:hover td{background:var(--goldbg)}
 #vsKrJp tr.sum td, #roundStat tr.sum td{border-top:1px solid var(--line);font-weight:650;
   color:var(--ink);background:var(--paper2)}
+/* 外战比较 */
+.cmpbox{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+.cmpbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmplab{flex:none;font-size:11px;letter-spacing:.14em;color:var(--ink3)}
+.cmpbar select{flex:1;min-width:140px;font-size:12.5px;padding:5px 8px}
+#cmpOut{margin-top:10px}
+.cmphead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cmpwho{display:flex;align-items:baseline;gap:7px;font-size:13px;font-weight:650;color:var(--ink)}
+.cmpwho .vs{font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--ink3)}
+.cmpverdict{margin-left:auto;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cmpverdict b{color:var(--ink);font-weight:650}
+.cmpdiff{font-weight:650}
+.cmpdiff.w{color:var(--red)}
+.cmpdiff.l{color:var(--green)}
+.cmpt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;margin-top:7px}
+.cmpt th:first-child,.cmpt td:first-child{width:46px}
+.cmpt th:last-child,.cmpt td:last-child{width:48px}
+.cmpt th{font-weight:500;font-size:11px;color:var(--ink3);text-align:left;
+  padding:4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.cmpt td{padding:6px 0;border-bottom:1px solid var(--line2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmpt .r{text-align:right}
+.cmpt .p{margin-left:5px;font-size:11.5px;color:var(--ink3)}
+.cmpt .p.w{color:var(--red)}
+.cmpt .p.l{color:var(--green)}
+.cmpt .gap{font-weight:650}
+.cmpt .gap.w{color:var(--red)}
+.cmpt .gap.l{color:var(--green)}
+details.cmprank{margin-top:12px;padding-top:8px;border-top:1px solid var(--line2)}
+.rk{display:grid;gap:2px;margin-top:6px}
+.rkrow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 48px 42px;gap:7px;
+  align-items:center;font-size:12px;color:var(--ink2);padding:2px 0;
+  font-variant-numeric:tabular-nums}
+.rkrow .rkb{display:block;height:4px;background:var(--line2);position:relative}
+.rkrow .rkb i{position:absolute;left:0;top:0;bottom:0;background:var(--ink3);opacity:.4}
+.rkrow .rkv{text-align:right}
+.rkrow .rkd{text-align:right;color:var(--ink3);font-size:11px}
+.rkrow .rkk{text-align:right;color:var(--ink3);font-size:11px}
+.rkrow.me{color:var(--ink);font-weight:650}
+.rkrow.rkh{font-size:10.5px;color:var(--ink3);font-weight:400;padding-bottom:3px}
+.rkrow.rkh .rkv,.rkrow.rkh .rkd,.rkrow.rkh .rkk{color:var(--ink3)}
+.rkrow.me .rkb i{background:var(--gold);opacity:1}
+.rkrow.sel{color:var(--ink);font-weight:650}
+.rkrow.sel .rkb i{background:var(--blue);opacity:.85}
+.cmpt tr.sub td:first-child{font-size:10.5px;color:var(--ink3)}
+.cmpt tr.sub td{padding:4px 0}
+.cmpr{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.cmprrow{padding:3px 0}
+.cmprh{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--ink)}
+.cmprh b{font-weight:650}
+.cmprh span{font-size:11px;color:var(--ink3)}
+.cmprp{font-size:11px;line-height:1.7;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rh{display:grid;gap:2px;margin-top:6px}
+.rhrow{display:grid;grid-template-columns:48px 30px minmax(0,1fr);gap:7px;align-items:baseline;
+  font-size:11px;color:var(--ink2);padding:2px 0;font-variant-numeric:tabular-nums}
+.rhrow .rhm{text-align:right;color:var(--ink3)}
+.rhrow .rhp{color:var(--ink3);line-height:1.6}
+.rhrow.rhh{font-size:10.5px;color:var(--ink3)}
+.rhrow.me{color:var(--ink);font-weight:650}
+.rhrow.sel{color:var(--blue);font-weight:650}
+.rhrow.sel .rhm,.rhrow.sel .rhp{color:var(--blue)}
+.cmpybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:10px;
+  border-top:1px solid var(--line2)}
+.cmpseg{display:inline-flex}
+.cmpseg .fbtn{padding:2px 10px;font-size:11.5px;margin-left:-1px}
+.cmpseg .fbtn:first-child{margin-left:0}
+.cmpt.cmpyt th:first-child,.cmpt.cmpyt td:first-child{width:42px}
+.cmpt.cmpyt th:last-child,.cmpt.cmpyt td:last-child{width:auto}
+.cmpt.cmpyt td{padding:4px 0}
+#cmpY .tiny{padding:6px 0}
+.cmpnote{margin-top:10px;font-size:11px;line-height:1.75;color:var(--ink3)}
+@media(max-width:560px){
+  .cmpt{font-size:11.5px}
+  .cmpt .p{margin-left:3px;font-size:10.5px}
+  .cmpt th{font-size:10px}
+  .rkrow{grid-template-columns:42px minmax(0,1fr) 40px 44px 38px;gap:6px;font-size:11px}
+  .rkrow .rkd,.rkrow .rkk{font-size:10px}
+  .cmpverdict{font-size:11px}
+  .cmplab{letter-spacing:.08em}
+}
 /* 连胜 / 连败 */
 .stk{display:grid;gap:2px}
 .stk-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
@@ -1194,7 +1274,19 @@ a.pblk:hover{border-color:var(--goldline2);color:var(--blue);text-decoration:non
     <div class="mid-right">
     <div class="card"><h3>抗韩 · 抗日</h3>
       <div class="tiny" style="margin-bottom:10px">按对手国籍分年统计。只计明确是韩国 / 日本棋手的对局，其余（含中国棋手、AI、欧美）不在这张表里。</div>
-      <div id="vsKrJp"></div></div>
+      <div id="vsKrJp"></div>
+      <div class="cmpbox">
+        <div class="cmpbar">
+          <span class="cmplab">外战比较</span>
+          <select id="cmpSel" aria-label="选择一位棋手对比"></select>
+        </div>
+        <div id="cmpOut"></div>
+        <details class="cmprank"><summary>中国等级分第一人 · 1995 年至今</summary>
+          <div class="rh" id="cmpRH"></div></details>
+        <details class="cmprank"><summary>全部棋手 · 外战胜率排行</summary>
+          <div class="rk" id="cmpRank"></div></details>
+        <div class="cmpnote">比较口径：以上全部取自 Kifubara 职业棋谱库（2008 年至今），按对手国籍分韩 / 日统计，同一局去重，剔除网棋、让子棋、AI 与联棋；所有棋手用同一口径。柯洁在此口径下为 231 局（对韩 122-78、对日 25-6），上方本站全量表为 246 局（162-84），差额来自本站补入的 2010–2014 年部分预选赛与交流赛。「韩世冠」= 韩国世界冠军（曹薰铉、徐奉洙、刘昌赫、李昌镐、李世石、朴永训、崔哲瀚、姜东润、元晟溱、朴廷桓、金志锡、申真谞、申旻埈、卞相壹、白洪淅），「日三强」= 井山裕太、一力辽、芝野虎丸（2010 年代以来的日本三大主力，古力、孔杰一代的对手不在此列）。等级分第一时段据中国围棋协会月度公示（1995 年起）整理，2025 年后榜首多次在月内易主，按当月公示为准。</div>
+      </div></div>
     <div class="card"><h3>连胜 · 连败</h3>
       <div class="tiny" style="margin-bottom:8px">跨赛事按日期排，不含无胜负。</div>
       <div id="streakStat"></div></div>
@@ -2909,6 +3001,150 @@ const JPN = new Set(('一力辽 井山裕太 芝野虎丸 伊田笃史 许家元
     + '</tbody></table>';
   el.querySelectorAll('tbody tr[data-y]').forEach(tr =>
     tr.onclick = () => openVs(tr.dataset.y));
+})();
+
+/* ---------- 外战比较（柯洁 vs 其他中国顶尖棋手） ----------
+   数据：Kifubara 职业棋谱库 2008 年至今，按对手国籍 KR / JP 统计，同一局去重，
+   剔除网棋 / 让子 / AI / 联棋。值为 [对韩胜, 对韩负, 对日胜, 对日负]。 */
+const CMPX = {"柯洁":[122,78,25,6],"陈耀烨":[106,74,18,9],"古力":[93,66,23,6],"时越":[80,56,11,0],"杨鼎新":[67,47,24,8],"芈昱廷":[66,60,14,6],"范廷钰":[54,56,20,5],"党毅飞":[64,55,11,2],"唐韦星":[63,54,13,2],"辜梓豪":[59,50,21,2],"檀啸":[62,53,10,4],"周睿羊":[55,56,10,2],"江维杰":[56,41,10,6],"孔杰":[42,37,18,4],"连笑":[46,37,10,8],"李钦诚":[32,30,23,7],"丁浩":[40,35,10,5],"谢尔豪":[37,32,15,4],"李轩豪":[38,29,11,3],"赵晨宇":[31,38,9,1],"王星昊":[32,20,15,1],"谢科":[26,25,7,9],"许嘉阳":[30,25,8,1],"李维清":[30,31,2,0]};
+/* 分年份：[年份, 对韩胜, 对韩负, 对日胜, 对日负]，与 CMPX 逐项求和一致 */
+const CMPY = {"柯洁":[[2011,0,1,0,0],[2012,1,1,0,0],[2013,5,3,0,0],[2014,6,5,2,0],[2015,18,6,1,0],[2016,14,10,5,0],[2017,14,7,2,2],[2018,12,11,1,1],[2019,11,5,4,1],[2020,16,2,1,0],[2021,4,6,0,0],[2022,3,6,0,0],[2023,3,6,6,0],[2024,14,6,2,2],[2025,1,3,0,0],[2026,0,0,1,0]],"丁浩":[[2015,1,1,0,0],[2016,1,1,1,0],[2017,3,4,0,0],[2018,1,1,0,0],[2019,4,5,2,1],[2020,2,3,0,0],[2021,1,1,0,1],[2022,4,3,1,0],[2023,7,5,0,0],[2024,7,6,4,1],[2025,6,2,1,1],[2026,3,3,1,1]],"党毅飞":[[2011,2,0,0,0],[2012,6,5,0,0],[2013,1,5,0,0],[2014,1,4,0,0],[2015,0,1,0,0],[2016,3,4,1,0],[2017,4,4,1,0],[2018,4,5,2,0],[2019,5,4,0,0],[2020,1,1,1,1],[2021,1,1,0,0],[2022,1,2,1,0],[2023,4,1,1,0],[2024,12,6,1,1],[2025,13,6,3,0],[2026,6,6,0,0]],"古力":[[2008,10,7,5,0],[2009,11,4,2,1],[2010,14,10,3,1],[2011,14,8,1,2],[2012,11,8,2,0],[2013,8,5,3,0],[2014,7,9,2,0],[2015,6,4,2,0],[2016,2,6,0,1],[2017,1,0,0,0],[2018,2,2,0,0],[2019,5,1,0,0],[2020,0,0,1,0],[2023,0,1,1,1],[2024,0,1,1,0],[2025,1,0,0,0],[2026,1,0,0,0]],"周睿羊":[[2008,2,2,0,0],[2009,2,4,0,1],[2010,5,7,1,0],[2011,5,7,2,0],[2012,3,2,0,0],[2013,5,7,2,0],[2014,6,7,1,0],[2015,4,5,0,0],[2016,11,6,1,0],[2017,5,4,1,1],[2018,3,2,0,0],[2019,4,1,1,0],[2022,0,1,0,0],[2025,0,1,1,0]],"唐韦星":[[2012,2,1,0,0],[2013,11,4,0,0],[2014,9,8,3,0],[2015,6,3,1,0],[2016,7,9,3,0],[2017,9,4,0,0],[2018,5,6,2,1],[2019,4,0,1,1],[2020,4,6,1,0],[2021,1,4,0,0],[2022,2,3,1,0],[2023,2,2,0,0],[2024,1,4,0,0],[2025,0,0,1,0]],"孔杰":[[2008,3,7,4,1],[2009,11,6,1,1],[2010,11,4,4,0],[2011,5,6,3,0],[2012,4,6,4,0],[2013,7,7,0,1],[2014,0,1,0,0],[2015,0,0,1,0],[2023,1,0,1,1]],"时越":[[2008,2,2,1,0],[2009,1,2,0,0],[2011,3,1,0,0],[2012,12,3,1,0],[2013,15,7,1,0],[2014,8,8,3,0],[2015,12,7,0,0],[2016,9,4,2,0],[2017,4,3,0,0],[2018,5,5,0,0],[2019,4,3,1,0],[2020,1,3,1,0],[2021,0,1,0,0],[2022,1,2,0,0],[2023,0,1,1,0],[2024,1,1,0,0],[2025,0,2,0,0],[2026,2,1,0,0]],"李维清":[[2014,3,2,0,0],[2015,1,0,0,0],[2017,5,8,0,0],[2018,2,3,0,0],[2019,5,3,0,0],[2020,5,3,1,0],[2022,3,1,0,0],[2023,2,8,0,0],[2024,4,3,1,0]],"李轩豪":[[2010,1,1,0,0],[2011,1,3,1,0],[2012,1,1,0,0],[2013,4,0,0,0],[2014,2,2,1,0],[2015,0,2,0,0],[2016,2,0,1,0],[2017,4,4,1,0],[2018,3,3,0,2],[2019,2,1,1,1],[2020,4,1,0,0],[2021,1,0,0,0],[2022,4,1,0,0],[2023,6,3,2,0],[2024,1,3,4,0],[2025,1,3,0,0],[2026,1,1,0,0]],"李钦诚":[[2011,0,0,1,0],[2012,4,3,1,0],[2013,5,3,0,1],[2014,1,3,3,1],[2015,4,1,2,1],[2016,6,3,6,2],[2017,1,3,1,0],[2018,2,0,0,0],[2019,0,3,1,0],[2020,0,1,0,0],[2021,0,0,0,1],[2022,1,3,2,0],[2023,1,1,0,1],[2024,1,1,3,0],[2025,2,3,2,0],[2026,4,2,1,0]],"杨鼎新":[[2011,0,0,1,0],[2012,3,1,0,0],[2013,3,1,0,0],[2014,5,3,1,0],[2015,4,6,3,1],[2016,2,4,3,2],[2017,6,2,0,1],[2018,7,5,1,0],[2019,11,2,4,1],[2020,5,4,1,0],[2021,5,5,0,0],[2022,4,3,2,0],[2023,1,5,1,2],[2024,3,1,2,1],[2025,3,2,2,0],[2026,5,3,3,0]],"檀啸":[[2010,2,4,0,0],[2011,6,4,2,0],[2012,9,6,2,0],[2013,8,6,0,0],[2014,5,5,0,0],[2015,2,5,0,0],[2016,4,4,1,0],[2017,2,4,0,0],[2018,2,3,0,2],[2019,6,1,0,0],[2020,1,0,0,0],[2021,1,1,0,0],[2022,1,1,0,0],[2023,3,4,2,0],[2024,3,2,1,1],[2025,5,2,1,0],[2026,2,1,1,1]],"江维杰":[[2010,0,1,0,0],[2011,7,5,1,1],[2012,10,7,3,0],[2013,3,4,0,1],[2014,6,3,0,1],[2015,4,5,0,0],[2016,5,6,0,0],[2017,6,0,1,1],[2018,4,1,0,0],[2019,3,0,2,2],[2020,1,1,1,0],[2021,1,1,0,0],[2022,0,2,0,0],[2023,2,2,0,0],[2024,1,2,0,0],[2025,1,1,0,0],[2026,2,0,2,0]],"王星昊":[[2017,1,0,0,0],[2018,0,1,0,0],[2019,0,1,0,0],[2021,2,0,1,0],[2022,3,0,3,0],[2023,5,4,4,0],[2024,6,3,1,0],[2025,7,3,4,0],[2026,8,8,2,1]],"芈昱廷":[[2012,4,3,1,0],[2013,7,1,0,0],[2014,7,4,0,0],[2015,7,6,0,2],[2016,5,5,0,0],[2017,4,6,4,0],[2018,3,4,1,0],[2019,10,6,1,0],[2020,1,6,0,1],[2021,5,4,0,0],[2022,2,6,1,1],[2023,4,5,1,0],[2024,2,3,1,1],[2025,3,0,3,1],[2026,2,1,1,0]],"范廷钰":[[2011,3,2,0,0],[2012,7,9,2,0],[2013,7,12,3,1],[2014,4,2,0,1],[2015,4,3,0,0],[2016,5,4,4,0],[2017,2,3,0,0],[2018,9,4,7,0],[2019,0,5,0,1],[2021,2,3,1,1],[2022,2,2,2,0],[2023,2,2,0,0],[2024,5,4,0,1],[2025,1,1,1,0],[2026,1,0,0,0]],"许嘉阳":[[2013,0,1,0,0],[2014,0,3,0,0],[2015,0,1,1,0],[2016,1,1,1,0],[2017,2,2,1,0],[2018,6,2,1,0],[2019,1,2,0,0],[2020,2,2,0,0],[2021,1,2,0,0],[2022,0,1,0,0],[2023,6,5,0,0],[2024,3,0,1,1],[2025,6,1,2,0],[2026,2,2,1,0]],"谢尔豪":[[2011,0,0,1,0],[2012,1,0,1,0],[2013,2,2,0,0],[2014,2,2,0,0],[2015,0,3,1,0],[2016,2,0,0,0],[2017,7,2,1,0],[2018,5,5,4,1],[2019,2,5,0,0],[2020,1,5,1,0],[2021,0,2,0,0],[2022,2,1,0,0],[2023,7,3,5,0],[2024,6,2,1,1],[2025,0,0,0,2]],"谢科":[[2014,0,1,0,0],[2015,1,2,0,0],[2016,3,4,0,2],[2017,4,3,0,0],[2018,0,4,2,1],[2019,4,0,0,1],[2021,1,3,2,1],[2023,3,3,1,1],[2024,8,1,2,3],[2025,2,2,0,0],[2026,0,2,0,0]],"赵晨宇":[[2014,1,0,0,0],[2015,5,2,1,0],[2016,4,4,0,0],[2017,3,6,0,0],[2018,1,2,4,0],[2019,6,2,1,0],[2020,2,2,0,0],[2021,2,4,1,0],[2022,3,4,0,0],[2023,2,3,2,1],[2024,1,7,0,0],[2025,1,2,0,0]],"辜梓豪":[[2013,0,1,0,0],[2015,3,1,0,0],[2016,4,5,2,0],[2017,9,3,0,1],[2018,3,4,8,0],[2019,11,3,1,0],[2020,4,6,5,1],[2021,1,1,1,0],[2022,1,5,0,0],[2023,15,5,2,0],[2024,5,14,2,0],[2025,1,1,0,0],[2026,2,1,0,0]],"连笑":[[2010,0,1,1,0],[2011,1,0,0,0],[2012,5,2,1,0],[2013,4,5,2,0],[2014,2,2,1,3],[2015,4,4,0,0],[2016,4,4,1,0],[2017,1,1,0,0],[2018,7,3,1,1],[2019,3,1,0,0],[2020,4,8,1,0],[2021,3,2,0,0],[2022,1,0,0,1],[2023,2,1,1,1],[2024,4,2,1,0],[2025,0,1,0,1],[2026,1,0,0,1]],"陈耀烨":[[2008,2,4,1,2],[2009,7,2,1,0],[2010,2,4,1,2],[2011,13,4,0,0],[2012,13,6,4,0],[2013,17,12,5,1],[2014,7,10,1,0],[2015,9,4,1,0],[2016,12,8,0,1],[2017,4,6,1,0],[2018,13,3,1,1],[2019,5,5,1,2],[2020,0,2,1,0],[2021,0,1,0,0],[2022,0,1,0,0],[2023,1,1,0,0],[2024,1,1,0,0]]};
+/* 对韩国世界冠军 / 对日本三强 战绩：[韩世冠胜, 韩世冠负, 日三强胜, 日三强负] */
+const CMPK = {"柯洁":[85,66,13,6],"陈耀烨":[76,63,6,4],"古力":[57,48,1,2],"时越":[50,45,2,0],"杨鼎新":[35,37,11,6],"芈昱廷":[36,47,5,4],"范廷钰":[36,43,5,2],"党毅飞":[36,37,5,0],"唐韦星":[42,41,3,2],"辜梓豪":[37,38,8,2],"檀啸":[29,41,1,4],"周睿羊":[22,43,2,1],"江维杰":[29,29,3,3],"孔杰":[29,29,0,0],"连笑":[24,27,4,5],"李钦诚":[19,21,4,3],"丁浩":[22,26,4,4],"谢尔豪":[23,29,8,3],"李轩豪":[19,18,2,3],"赵晨宇":[13,30,1,0],"王星昊":[16,15,5,0],"谢科":[12,14,5,6],"许嘉阳":[19,20,2,1],"李维清":[15,20,0,0]};
+/* 中国等级分第一时段：[起年, 起月, 止年, 止月]（含首尾月） */
+const CMPR = {"柯洁":[[2015,9,2018,8],[2018,11,2023,1],[2023,3,2023,7],[2024,3,2024,5]],"古力":[[2003,4,2004,7],[2004,12,2007,7],[2007,12,2009,11],[2013,1,2013,2]],"孔杰":[[2004,8,2004,11],[2007,8,2007,11],[2009,12,2010,11]],"周睿羊":[[2010,12,2011,11]],"檀啸":[[2011,12,2012,7]],"陈耀烨":[[2012,8,2012,12],[2013,6,2013,6],[2013,8,2013,9],[2013,11,2013,11],[2014,3,2014,4]],"时越":[[2013,5,2013,5],[2013,10,2013,10],[2013,12,2014,2],[2014,5,2015,8]],"芈昱廷":[[2018,9,2018,10]],"李轩豪":[[2023,2,2023,2],[2024,6,2024,8]],"辜梓豪":[[2023,8,2023,11],[2024,1,2024,2]],"丁浩":[[2023,12,2023,12],[2025,1,2025,1],[2025,3,2025,3],[2025,7,2025,7],[2025,10,2026,8]],"杨鼎新":[[2024,9,2024,12]],"党毅飞":[[2025,2,2025,2]],"王星昊":[[2025,4,2025,6],[2025,8,2025,9]],"许嘉阳":[[2026,9,2026,12]]};
+/* 1995 年以来全部等级分第一人，按首次登顶排序 */
+const CMPRH = [["马晓春",[[1995,3,1997,3],[1999,12,2000,7],[2002,4,2002,7]]],["常昊",[[1997,4,1999,11],[2001,4,2002,3]]],["周鹤洋",[[2000,8,2001,3]]],["王磊",[[2002,8,2003,3]]],["古力",[[2003,4,2004,7],[2004,12,2007,7],[2007,12,2009,11],[2013,1,2013,2]]],["孔杰",[[2004,8,2004,11],[2007,8,2007,11],[2009,12,2010,11]]],["周睿羊",[[2010,12,2011,11]]],["谢赫",[[2011,12,2012,3]]],["檀啸",[[2011,12,2012,7]]],["陈耀烨",[[2012,8,2012,12],[2013,6,2013,6],[2013,8,2013,9],[2013,11,2013,11],[2014,3,2014,4]]],["柁嘉熹",[[2013,3,2013,4],[2013,7,2013,7]]],["时越",[[2013,5,2013,5],[2013,10,2013,10],[2013,12,2014,2],[2014,5,2015,8]]],["柯洁",[[2015,9,2018,8],[2018,11,2023,1],[2023,3,2023,7],[2024,3,2024,5]]],["芈昱廷",[[2018,9,2018,10]]],["李轩豪",[[2023,2,2023,2],[2024,6,2024,8]]],["辜梓豪",[[2023,8,2023,11],[2024,1,2024,2]]],["丁浩",[[2023,12,2023,12],[2025,1,2025,1],[2025,3,2025,3],[2025,7,2025,7],[2025,10,2026,8]]],["杨鼎新",[[2024,9,2024,12]]],["党毅飞",[[2025,2,2025,2]]],["王星昊",[[2025,4,2025,6],[2025,8,2025,9]]],["许嘉阳",[[2026,9,2026,12]]]];
+(function(){
+  const sel = $('cmpSel'), out = $('cmpOut'), rk = $('cmpRank');
+  if (!sel || !out) return;
+  const KEY = '柯洁';
+  const names = Object.keys(CMPX).filter(n => n !== KEY);
+  if (!names.length) return;
+  const games = a => a[0] + a[1] + a[2] + a[3];
+  const rate = (w, l) => (w + l) ? w / (w + l) * 100 : null;
+  const pc = v => v == null ? '—' : v.toFixed(1) + '%';
+  const cls = (w, l) => (w + l) ? (w > l ? 'w' : w < l ? 'l' : '') : '';
+  names.sort((a, b) => games(CMPX[b]) - games(CMPX[a]));
+  sel.innerHTML = '<option value="">选一位棋手对比…</option>'
+    + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+
+  function paintRank(pick){
+    const rows = Object.keys(CMPX).map(n => {
+      const a = CMPX[n], w = a[0] + a[2], l = a[1] + a[3];
+      return { n, w, l, r: rate(w, l), k: rate(a[0], a[1]) };
+    }).sort((x, y) => (y.r || 0) - (x.r || 0) || y.w + y.l - x.w - x.l);
+    rk.innerHTML = '<div class="rkrow rkh"><span>棋手</span><span></span>'
+      + '<span class="rkv" title="外战（对韩 + 对日）胜率">胜率</span>'
+      + '<span class="rkd">战绩</span><span class="rkk" title="对韩国棋手胜率">对韩</span></div>'
+      + rows.map(x =>
+      `<div class="rkrow${x.n === KEY ? ' me' : ''}${x.n === pick ? ' sel' : ''}">`
+      + `<span>${esc(x.n)}</span>`
+      + `<span class="rkb"><i style="width:${(x.r || 0).toFixed(1)}%"></i></span>`
+      + `<span class="rkv">${pc(x.r)}</span>`
+      + `<span class="rkd">${x.w}-${x.l}</span>`
+      + `<span class="rkk">${pc(x.k)}</span></div>`).join('');
+  }
+
+  let metric = 'all';
+  const METRICS = [['all', '合计'], ['k', '对韩'], ['j', '对日']];
+
+  function yearTable(name){
+    const box = $('cmpY');
+    if (!box) return;
+    const map = n => { const o = {}; for (const r of (CMPY[n] || [])) o[r[0]] = r; return o; };
+    const A = map(KEY), B = map(name);
+    const ys = [...new Set([...Object.keys(A), ...Object.keys(B)].map(Number))].sort((x, y) => x - y);
+    const pick = r => !r ? [0, 0]
+      : metric === 'k' ? [r[1], r[2]]
+      : metric === 'j' ? [r[3], r[4]]
+      : [r[1] + r[3], r[2] + r[4]];
+    const cell = (w, l) => (w + l)
+      ? `${w}-${l}<span class="p ${cls(w, l)}">${pc(rate(w, l))}</span>`
+      : '<span class="dash">—</span>';
+    let rows = '';
+    for (const y of ys){
+      const [aw, al] = pick(A[y]), [bw, bl] = pick(B[y]);
+      if (aw + al + bw + bl === 0) continue;
+      rows += `<tr><td class="mono">${y}</td><td class="r">${cell(aw, al)}</td>`
+        + `<td class="r">${cell(bw, bl)}</td></tr>`;
+    }
+    box.innerHTML = rows
+      ? '<table class="cmpt cmpyt"><thead><tr><th>年份</th><th class="r">柯洁</th>'
+        + `<th class="r">${esc(name)}</th></tr></thead><tbody>${rows}</tbody></table>`
+      : '<div class="tiny">双方在这一口径下都没有对局</div>';
+  }
+
+  const fmtP = p => {
+    const a = `${p[0]}.${String(p[1]).padStart(2, '0')}`, b = `${p[2]}.${String(p[3]).padStart(2, '0')}`;
+    return a === b ? a : `${a}–${b}`;
+  };
+  const months = ps => ps.reduce((s, p) => s + (p[2] - p[0]) * 12 + (p[3] - p[1]) + 1, 0);
+
+  function paintHist(pick){
+    const box = $('cmpRH');
+    if (!box) return;
+    box.innerHTML = '<div class="rhrow rhh"><span>棋手</span><span class="rhm">月数</span><span>第一时段</span></div>'
+      + CMPRH.map(([n, ps]) =>
+        `<div class="rhrow${n === KEY ? ' me' : ''}${n === pick ? ' sel' : ''}">`
+        + `<span>${esc(n)}</span><span class="rhm">${months(ps)}</span>`
+        + `<span class="rhp">${ps.map(fmtP).join(' · ')}</span></div>`).join('');
+  }
+
+  function rankLine(n){
+    const ps = CMPR[n] || [];
+    return `<div class="cmprrow"><div class="cmprh"><b>${esc(n)}</b>`
+      + `<span>${ps.length ? months(ps) + ' 个月第一' : '未曾登顶'}</span></div>`
+      + (ps.length ? `<div class="cmprp">${ps.map(fmtP).join(' · ')}</div>` : '') + '</div>';
+  }
+
+  function paint(name){
+    if (!name){ out.innerHTML = ''; paintRank(''); paintHist(''); return; }
+    const A = CMPX[KEY], B = CMPX[name];
+    const KA = CMPK[KEY] || [0, 0, 0, 0], KB = CMPK[name] || [0, 0, 0, 0];
+    const rows = [
+      ['对韩', A[0], A[1], B[0], B[1], 0],
+      ['韩世冠', KA[0], KA[1], KB[0], KB[1], 1],
+      ['对日', A[2], A[3], B[2], B[3], 0],
+      ['日三强', KA[2], KA[3], KB[2], KB[3], 1],
+      ['合计', A[0] + A[2], A[1] + A[3], B[0] + B[2], B[1] + B[3], 0],
+    ];
+    const ra = rate(rows[4][1], rows[4][2]), rb = rate(rows[4][3], rows[4][4]);
+    const d = (ra == null || rb == null) ? null : ra - rb;
+    let h = '<div class="cmphead"><div class="cmpwho"><span>柯洁</span>'
+      + '<span class="vs">VS</span><span>' + esc(name) + '</span></div>'
+      + (d == null ? '' : `<div class="cmpverdict">合计胜率 <b>${ra.toFixed(1)}%</b> 对 <b>${rb.toFixed(1)}%</b>`
+        + ` <span class="cmpdiff ${d > 0 ? 'w' : d < 0 ? 'l' : ''}">${d > 0 ? '+' : ''}${d.toFixed(1)}pt</span></div>`)
+      + '</div><table class="cmpt"><thead><tr><th>2008 至今</th><th class="r">柯洁</th>'
+      + `<th class="r">${esc(name)}</th><th class="r">胜率差</th></tr></thead><tbody>`;
+    for (const [label, aw, al, bw, bl, sub] of rows){
+      const x = rate(aw, al), y = rate(bw, bl);
+      const dd = (x == null || y == null) ? null : x - y;
+      h += `<tr${sub ? ' class="sub"' : ''}><td>${label}</td>`
+        + `<td class="r">${aw}-${al}<span class="p ${cls(aw, al)}">${pc(x)}</span></td>`
+        + `<td class="r">${bw}-${bl}<span class="p ${cls(bw, bl)}">${pc(y)}</span></td>`
+        + `<td class="r">${dd == null ? '<span class="dash">—</span>'
+          : `<span class="gap ${dd > 0 ? 'w' : dd < 0 ? 'l' : ''}">${dd > 0 ? '+' : ''}${dd.toFixed(1)}</span>`}</td></tr>`;
+    }
+    h += '</tbody></table>'
+      + '<div class="cmpr"><div class="cmplab">中国等级分第一</div>' + rankLine(KEY) + rankLine(name) + '</div>'
+      + '<div class="cmpybar"><span class="cmplab">分年份</span><span class="cmpseg">'
+      + METRICS.map(([m, label]) => `<button class="fbtn${m === metric ? ' on' : ''}" data-m="${m}">${label}</button>`).join('')
+      + '</span></div><div id="cmpY"></div>'
+      + '<div class="cmpnote">2021–2022 年数字偏少主要是疫情：国际赛事停摆、围甲改赛会制，'
+      + '柯洁全年对局从 80–100 局降到 49 局，外战随之一起缩水；2023 年起恢复。</div>';
+    out.innerHTML = h;
+    out.querySelectorAll('.cmpseg .fbtn').forEach(b => b.onclick = () => {
+      metric = b.dataset.m;
+      out.querySelectorAll('.cmpseg .fbtn').forEach(x => x.classList.toggle('on', x.dataset.m === metric));
+      yearTable(name);
+    });
+    yearTable(name);
+    paintRank(name);
+    paintHist(name);
+  }
+  sel.onchange = () => paint(sel.value);
+  paint('');
 })();
 
 /* ---------- 通用对局清单（复用 #pathModal）----------
